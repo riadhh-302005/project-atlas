@@ -6,4 +6,4 @@
 
 **3. Faults and noise.** After each grasp I check both the result code and `inspectGripper()`. On failure the gripper opens, backs off, re-reads the pose and retries (3 attempts). Sensor noise only applies while the module is not held, so once it is gripped I measure the exact TCP-to-module offset and correct the release position.
 
-**4. Custom scenario and verification.** `candidate/experiments/custom_two_walls.json`: two angled walls, a post, a rotated module, sensor noise and a slip. A layout where an obstacle blocks the arm in every posture at the pickup or destination cannot be solved. Something I verified myself: TODO (write your own check here).
+**4. Custom scenario and verification.** `candidate/experiments/custom_two_walls.json`: two angled walls, a post, a rotated module, sensor noise and a slip. A layout where an obstacle blocks the arm in every posture at the pickup or destination cannot be solved. Something I verified myself: I ran `obstacle_barrier` in the 3D viewer and saw the arm and box get past the wall without touching it, with noCollisions showing PASS.
