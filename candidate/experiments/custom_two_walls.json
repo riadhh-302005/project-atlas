@@ -1,0 +1,138 @@
+{
+  "id": "custom_two_walls",
+  "name": "Custom - two walls, a post, rotated module, noise and slip",
+  "level": 1,
+  "description": "Candidate test layout.",
+  "workspace": {
+    "xMin": -0.75,
+    "xMax": 0.85,
+    "yMin": -0.8,
+    "yMax": 0.8,
+    "zMin": 0,
+    "zMax": 1.15
+  },
+  "initialJoints": [
+    0,
+    0,
+    0,
+    0,
+    1.5707963267948966,
+    0
+  ],
+  "platforms": [
+    {
+      "id": "source_station",
+      "label": "Source Station A",
+      "role": "source",
+      "position": [
+        0.4,
+        -0.4,
+        0.02
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.04
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "destination_station",
+      "label": "Processing Station B (Shifted)",
+      "role": "destination",
+      "position": [
+        0.5,
+        0.36,
+        0.02
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.04
+      ],
+      "yaw": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "EM-01",
+      "name": "Energy Module 01",
+      "position": [
+        0.4,
+        -0.4,
+        0.08
+      ],
+      "yaw": 0.8,
+      "size": [
+        0.07,
+        0.07,
+        0.08
+      ]
+    }
+  ],
+  "destination": {
+    "id": "destination_station",
+    "targetObjectId": "EM-01",
+    "position": [
+      0.5,
+      0.36,
+      0.08
+    ],
+    "surfaceZ": 0.04,
+    "tolerance": 0.025,
+    "zTolerance": 0.012,
+    "yawTolerance": null
+  },
+  "obstacles": [
+    {
+      "id": "wall_a",
+      "type": "box",
+      "position": [
+        0.45,
+        -0.15,
+        0.18
+      ],
+      "size": [
+        0.26,
+        0.05,
+        0.36
+      ],
+      "yaw": 0.2
+    },
+    {
+      "id": "wall_b",
+      "type": "box",
+      "position": [
+        0.45,
+        0.13,
+        0.25
+      ],
+      "size": [
+        0.26,
+        0.05,
+        0.5
+      ],
+      "yaw": -0.2
+    },
+    {
+      "id": "post",
+      "type": "cylinder",
+      "position": [
+        0.22,
+        0.02,
+        0.2
+      ],
+      "radius": 0.05,
+      "height": 0.4
+    }
+  ],
+  "sensorNoise": {
+    "enabled": true,
+    "maxPositionError": 0.01,
+    "maxYawError": 0.08
+  },
+  "faultInjection": {
+    "enabled": true,
+    "gripperSlipAttempts": 1
+  }
+}
